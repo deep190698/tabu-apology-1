@@ -3,95 +3,404 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Official Apology for Tabassum</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <title>Official Apology for Tabassum (Tabu)</title>
   <style>
+    /* Base Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Soft pastel pink-to-peach background */
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(160deg, #fce7f3 0%, #fff1f2 35%, #ffedd5 100%);
       min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(155deg, #ffe8ee 0%, #ffe3d1 52%, #fff4eb 100%);
+      color: #2f2626;
       overflow-x: hidden;
     }
 
-    .font-serif-title {
-      font-family: 'Playfair Display', Georgia, serif;
+    /* Shared White Rounded Card */
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 30px 24px 26px;
+      box-shadow: 0 20px 50px rgba(214, 51, 108, 0.12), 0 6px 18px rgba(0, 0, 0, 0.04);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: cardPop 0.35s ease;
     }
 
-    .font-script {
-      font-family: 'Caveat', cursive;
+    .hidden {
+      display: none !important;
     }
 
-    .card-shadow {
-      box-shadow: 0 20px 50px -12px rgba(244, 63, 94, 0.14), 0 8px 24px -8px rgba(0, 0, 0, 0.05);
+    /* Top Pill Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #fff0f3;
+      color: #d6336c;
+      border: 1px solid #ffd6e0;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
     }
 
+    /* Avatar Halo with 🥺, ✨, and 🤍 */
+    .avatar-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3ec 0%, #ffe4ea 100%);
+      box-shadow: 0 10px 24px rgba(230, 73, 128, 0.14);
+    }
+
+    .avatar-emoji {
+      font-size: 52px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .avatar-sparkle {
+      position: absolute;
+      top: 2px;
+      right: 0px;
+      font-size: 22px;
+      user-select: none;
+      animation: floatGentle 2.4s ease-in-out infinite;
+    }
+
+    .avatar-heart {
+      position: absolute;
+      bottom: 4px;
+      left: 2px;
+      font-size: 20px;
+      user-select: none;
+      animation: floatGentle 2.8s ease-in-out infinite reverse;
+    }
+
+    /* Headings */
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #2c2225;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .name-highlight {
+      color: #e64980;
+      font-style: italic;
+    }
+
+    .subtitle {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 21px;
+      font-weight: 700;
+      color: #d99b26;
+      margin-bottom: 20px;
+    }
+
+    /* Cream Message Box */
     .message-box {
-      background-color: #fffbf5;
-      border: 1px solid #f7e6d5;
-      box-shadow: inset 0 2px 6px rgba(180, 130, 90, 0.04);
+      background: #fff9f2;
+      border: 1px solid #f3e5d8;
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: #463a37;
+      margin-bottom: 22px;
     }
 
-    .btn-accept-gradient {
-      background: linear-gradient(90deg, #ff5f8d 0%, #ff8570 50%, #ffb35c 100%);
-      box-shadow: 0 10px 22px -6px rgba(255, 95, 141, 0.45);
+    .message-box p + p {
+      margin-top: 12px;
     }
 
-    .btn-accept-gradient:hover {
-      filter: brightness(1.03);
+    .smile-pill {
+      display: inline-block;
+      background: #ffe8ee;
+      color: #d6336c;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid #ffc9d6;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(90deg, #ff5d8f 0%, #ff9770 100%);
+      box-shadow: 0 10px 22px rgba(255, 93, 143, 0.32);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover {
       transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(255, 93, 143, 0.38);
     }
 
-    .btn-accept-gradient:active {
+    .btn-primary:active {
       transform: scale(0.98);
     }
 
-    .voucher-card {
-      background: linear-gradient(180deg, #fffdf9 0%, #fff1f2 100%);
-      border: 2px dashed #fb7185;
-      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Side-by-Side Secondary Buttons */
+    .secondary-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .panel-animate {
-      animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    .btn-secondary {
+      flex: 1;
+      border: 1px solid #f2dcd2;
+      background: #fff8f4;
+      color: #6b433b;
+      border-radius: 14px;
+      padding: 10px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary.active {
+      background: #ffece5;
+      border-color: #f3b5a4;
+      color: #b5305a;
+    }
+
+    /* Expandable Drawers */
+    .drawer {
+      margin-top: 12px;
+      background: #fffdf9;
+      border: 1px dashed #f0b5a4;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #4f3d38;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .drawer-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #d6336c;
+      margin-bottom: 8px;
+    }
+
+    .bribe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
     }
 
     .bribe-option {
-      transition: all 0.18s ease;
+      width: 100%;
+      text-align: left;
+      border: 1px solid #f1dcd4;
+      background: #ffffff;
+      color: #463734;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bribe-option:hover {
+      background: #fff3f6;
+      border-color: #f5b3c6;
     }
 
     .bribe-option.selected {
-      border-color: #f43f5e;
-      background-color: #fff1f2;
-      color: #be123c;
+      background: #ffe8ee;
+      border-color: #e64980;
+      color: #b52154;
     }
 
-    .bribe-option .check-mark {
-      opacity: 0;
-      transition: opacity 0.15s ease;
+    .perk-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #7d6864;
     }
 
-    .bribe-option.selected .check-mark {
-      opacity: 1;
+    /* Dodging No Button Container */
+    .no-zone {
+      position: relative;
+      height: 58px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .confetti-piece {
+    .btn-no {
+      border: 1px solid #e6e0dd;
+      background: #f5f2f0;
+      color: #756865;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: left 0.14s ease, top 0.14s ease, background 0.15s ease;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: #8a7c79;
+    }
+
+    .footer strong {
+      color: #5c504d;
+    }
+
+    /* Voucher View Styles */
+    .voucher-emoji {
+      font-size: 46px;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .voucher-box {
+      margin: 18px 0 20px;
+      padding: 20px 18px;
+      border-radius: 20px;
+      border: 2px dashed #e64980;
+      background: linear-gradient(180deg, #fffdf9 0%, #fff0f4 100%);
+      text-align: left;
+    }
+
+    .voucher-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #d6336c;
+      margin-bottom: 8px;
+    }
+
+    .voucher-box h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      color: #2c2225;
+      margin-bottom: 12px;
+    }
+
+    .voucher-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #423533;
+      margin-bottom: 14px;
+    }
+
+    .voucher-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bonus-highlight {
+      color: #d6336c;
+      font-weight: 700;
+    }
+
+    .claim-code {
+      background: #ffffff;
+      border: 1px solid #f5ceda;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #5a4249;
+    }
+
+    .btn-back {
+      width: 100%;
+      border: 1px solid #f2d5cb;
+      background: #fff4ee;
+      color: #7c3d2d;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background: #ffe8dc;
+    }
+
+    /* Confetti Piece */
+    .confetti {
       position: fixed;
-      top: -14px;
+      top: -16px;
       width: 10px;
       height: 14px;
       border-radius: 3px;
       pointer-events: none;
-      z-index: 50;
-      animation: fall linear forwards;
+      z-index: 99;
+      animation: confettiFall linear forwards;
     }
 
-    @keyframes popIn {
+    /* Animations */
+    @keyframes cardPop {
       from {
         opacity: 0;
-        transform: scale(0.94) translateY(6px);
+        transform: scale(0.95) translateY(8px);
       }
       to {
         opacity: 1;
@@ -99,327 +408,271 @@
       }
     }
 
-    @keyframes fall {
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
       to {
-        transform: translateY(112vh) rotate(560deg);
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(112vh) rotate(540deg);
         opacity: 0;
       }
     }
   </style>
 </head>
-<body class="flex items-center justify-center p-4 sm:p-6">
-  <main class="w-full max-w-[420px] bg-white rounded-[32px] p-6 sm:p-8 card-shadow text-center relative">
-    <!-- Top Pill Badge -->
-    <div class="inline-flex items-center gap-1.5 bg-[#fff0f3] text-[#e11d48] px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-[0.06em] uppercase mb-6 border border-[#ffe0e6]">
-      <span>📜</span>
-      <span>Official Creative Apology Petition</span>
+<body>
+  <!-- Main Apology Petition Card -->
+  <main id="petitionCard" class="card">
+    <div class="badge">📜 OFFICIAL CREATIVE APOLOGY PETITION</div>
+
+    <div class="avatar-wrap" aria-hidden="true">
+      <span class="avatar-emoji">🥺</span>
+      <span class="avatar-sparkle">✨</span>
+      <span class="avatar-heart">🤍</span>
     </div>
 
-    <!-- Centered Avatar -->
-    <div class="relative w-28 h-28 mx-auto mb-5 flex items-center justify-center">
-      <div class="w-24 h-24 rounded-full bg-[#fff1e8] flex items-center justify-center text-5xl shadow-inner select-none">
-        🥺
-      </div>
-      <!-- Sparkle top-right -->
-      <span class="absolute top-1 right-1 text-2xl leading-none select-none" aria-hidden="true">✨</span>
-      <!-- Soft heart bottom-left -->
-      <span class="absolute bottom-2 left-1 text-xl leading-none select-none opacity-80" aria-hidden="true">🤍</span>
-    </div>
+    <h1>Dear <span class="name-highlight">Tabassum</span></h1>
+    <div class="subtitle">(aka Tabu ✨)</div>
 
-    <!-- Headings -->
-    <h1 class="font-serif-title text-[34px] sm:text-[38px] font-bold text-[#1f2937] leading-tight">
-      Dear <span class="italic text-[#f43f5e]">Tabassum</span>
-    </h1>
-    <p class="font-script text-[28px] sm:text-[30px] font-bold text-[#f59e0b] -mt-1 mb-6">
-      (aka Tabu ✨)
-    </p>
-
-    <!-- Original Message Box -->
-    <section id="messageBox" class="message-box rounded-2xl p-5 text-left text-[15px] leading-[1.6] text-[#374151] mb-6 space-y-3.5">
+    <section class="message-box">
       <p>
-        Since your name literally means
-        <span class="inline-block bg-[#ffe4e8] text-[#e11d48] font-semibold px-2 py-0.5 rounded-md mx-0.5">"smile"</span>,
-        it's basically my job to bring one to your face—not make fun of you!
+        Since your name literally means <span class="smile-pill">"smile"</span>, it's basically my job to bring one to your face—not make fun of you!
       </p>
       <p>
-        You demanded a creative apology, so here it is:
-        <strong class="font-bold text-[#1f2937]">I'm genuinely sorry, Tabu.</strong>
-        Friends don't roast friends... well, at least not without offering a peace treaty.
+        You demanded a creative apology, so here it is: <strong>I'm genuinely sorry, Tabu.</strong> Friends don't roast friends... well, at least not without offering a peace treaty.
       </p>
     </section>
 
-    <!-- 4 Interactive Options -->
-    <div id="actionsBox" class="relative flex flex-col items-center gap-2.5 min-h-[218px]">
-      <!-- 1. Primary Accept Button -->
-      <button
-        id="acceptBtn"
-        type="button"
-        class="btn-accept-gradient w-full text-white font-semibold text-[16px] py-3.5 px-6 rounded-full transition-all duration-200 cursor-pointer"
-      >
-        Accept Apology 💖
-      </button>
+    <!-- Option 1: Accept Apology -->
+    <button id="acceptBtn" class="btn-primary" type="button">
+      Accept Apology 💖
+    </button>
 
-      <!-- 2. Tell me more toggle -->
-      <button
-        id="moreBtn"
-        type="button"
-        class="w-full bg-[#fff5f0] hover:bg-[#ffebe2] text-[#7c3d2d] border border-[#f8d7c8] font-semibold text-[14px] py-3 px-5 rounded-full transition-colors cursor-pointer"
-      >
-        Hmm, tell me more first 🤔
+    <!-- Option 2 & 3: Tell me more / Bribe me better? -->
+    <div class="secondary-row">
+      <button id="moreBtn" class="btn-secondary" type="button">
+        Tell me more 🤔
       </button>
-
-      <!-- 3. Bribe me better toggle -->
-      <button
-        id="bribeBtn"
-        type="button"
-        class="w-full bg-[#fff8ed] hover:bg-[#ffefd6] text-[#854d0e] border border-[#f7deb3] font-semibold text-[14px] py-3 px-5 rounded-full transition-colors cursor-pointer"
-      >
+      <button id="bribeBtn" class="btn-secondary" type="button">
         Bribe me better? 👀
       </button>
-
-      <!-- 4. Dodging No Button -->
-      <button
-        id="noBtn"
-        type="button"
-        class="mt-1 bg-[#f3f4f6] hover:bg-[#e5e7eb] text-[#4b5563] border border-[#e5e7eb] font-medium text-[14px] py-2.5 px-6 rounded-full transition-all duration-150 cursor-pointer z-20"
-      >
-        No, still mad
-      </button>
     </div>
 
-    <!-- Expandable Mini-Note: Tell Me More -->
-    <section
-      id="morePanel"
-      class="hidden panel-animate text-left bg-[#fffbf5] border border-[#f7e6d5] rounded-2xl p-4 mb-2"
-      aria-live="polite"
-    >
-      <h2 class="text-[15px] font-bold text-[#1f2937] mb-1.5 flex items-center gap-1.5">
-        <span>💭</span> Why I owe you a real sorry
-      </h2>
-      <p class="text-[13.5px] leading-relaxed text-[#4b5563] mb-3.5">
-        Making fun of you definitely goes against the whole meaning of <strong>Tabassum</strong> ("smile"). I value our friendship a lot, so consider this my official promise to be nicer—and to bring the smile back right now!
+    <!-- Drawer: Tell me more -->
+    <div id="moreDrawer" class="drawer hidden">
+      <div class="drawer-title">A quick honest note</div>
+      <p>
+        Honestly, you deserve way more appreciation than teasing. Consider this my promise to protect that Tabassum smile—and make up for it with great food.
       </p>
-      <div class="flex gap-2">
-        <button
-          id="closeMoreBtn"
-          type="button"
-          class="flex-1 bg-[#f3f4f6] text-[#4b5563] font-semibold text-[13.5px] py-2.5 rounded-full cursor-pointer"
-        >
-          Go back
-        </button>
-        <button
-          id="acceptFromMoreBtn"
-          type="button"
-          class="flex-1 btn-accept-gradient text-white font-semibold text-[13.5px] py-2.5 rounded-full cursor-pointer"
-        >
-          Accept 💖
-        </button>
-      </div>
-    </section>
+    </div>
 
-    <!-- Expandable Bonus Perk Selector: Bribe Me Better -->
-    <section
-      id="bribePanel"
-      class="hidden panel-animate text-left bg-[#fffbf5] border border-[#f7e6d5] rounded-2xl p-4 mb-2"
-      aria-live="polite"
-    >
-      <h2 class="text-[15px] font-bold text-[#1f2937] mb-1 flex items-center gap-1.5">
-        <span>🎁</span> Pick ONE extra bonus perk
-      </h2>
-      <p class="text-[13px] text-[#6b7280] mb-3">
-        Choose your bonus peace offering to lock into your voucher:
-      </p>
-
-      <div class="flex flex-col gap-2 mb-3.5" id="bribeList">
-        <button
-          type="button"
-          class="bribe-option w-full flex items-center justify-between text-left bg-white border border-[#ead8cb] rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-[#374151] cursor-pointer"
-          data-bonus="🌶️ Bonus Perk: Extra spicy teekha paani"
-        >
-          <span>🌶️ Extra spicy teekha paani</span>
-          <span class="check-mark font-bold text-[#e11d48]">✓</span>
+    <!-- Drawer: Bribe me better? -->
+    <div id="bribeDrawer" class="drawer hidden">
+      <div class="drawer-title">Pick your bonus perk</div>
+      <p>Choose one extra to lock into your treat voucher:</p>
+      <div class="bribe-list">
+        <button class="bribe-option" type="button" data-perk="Extra spicy teekha paani 🥟">
+          Extra spicy teekha paani 🥟
         </button>
-
-        <button
-          type="button"
-          class="bribe-option w-full flex items-center justify-between text-left bg-white border border-[#ead8cb] rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-[#374151] cursor-pointer"
-          data-bonus="🍨 Bonus Perk: Warm brownie + vanilla ice cream"
-        >
-          <span>🍨 Warm brownie + vanilla ice cream</span>
-          <span class="check-mark font-bold text-[#e11d48]">✓</span>
+        <button class="bribe-option" type="button" data-perk="Brownie + vanilla ice cream 🍨">
+          Brownie + vanilla ice cream 🍨
         </button>
-
-        <button
-          type="button"
-          class="bribe-option w-full flex items-center justify-between text-left bg-white border border-[#ead8cb] rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-[#374151] cursor-pointer"
-          data-bonus="🛡️ Bonus Perk: 1-day teasing immunity"
-        >
-          <span>🛡️ 1-day teasing immunity</span>
-          <span class="check-mark font-bold text-[#e11d48]">✓</span>
+        <button class="bribe-option" type="button" data-perk="1-day teasing immunity 🛡️">
+          1-day teasing immunity 🛡️
         </button>
       </div>
+      <div id="perkStatus" class="perk-note">Current bonus: Extra smiles guaranteed</div>
+    </div>
 
-      <div class="flex gap-2">
-        <button
-          id="closeBribeBtn"
-          type="button"
-          class="flex-1 bg-[#f3f4f6] text-[#4b5563] font-semibold text-[13.5px] py-2.5 rounded-full cursor-pointer"
-        >
-          Back
-        </button>
-        <button
-          id="acceptFromBribeBtn"
-          type="button"
-          class="flex-1 btn-accept-gradient text-white font-semibold text-[13.5px] py-2.5 rounded-full cursor-pointer"
-        >
-          Lock & Accept 💖
-        </button>
-      </div>
-    </section>
+    <!-- Option 4: Runaway No Button -->
+    <div id="noZone" class="no-zone">
+      <button id="noBtn" class="btn-no" type="button">No, still mad</button>
+    </div>
 
-    <!-- Official Peace Treaty / Treat Voucher (Shown on Accept) -->
-    <section
-      id="voucherBox"
-      class="hidden voucher-card rounded-2xl p-5 text-left mt-2"
-      aria-live="polite"
-    >
-      <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.06em] text-[#e11d48] mb-2">
-        <span>Peace Treaty Accepted</span>
-        <span>Admit One</span>
-      </div>
-      <h2 class="font-serif-title text-[21px] font-bold text-[#1f2937] leading-snug mb-3">
-        Official Panipuri + Brownie Treat Voucher
-      </h2>
-      <ul class="space-y-2 text-[14px] text-[#374151] mb-4">
-        <li class="flex items-start gap-2">
-          <span>🥟</span>
-          <span><strong>Round 1:</strong> Teekha / khatta-meetha panipuri (on me)</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <span>🍫</span>
-          <span><strong>Round 2:</strong> One warm brownie of your choice (also on me)</span>
-        </li>
-        <li class="flex items-start gap-2 text-[#be123c] font-medium">
-          <span id="bonusText">😄 Bonus Perk: One big Tabassum smile guaranteed!</span>
-        </li>
-      </ul>
-      <div class="bg-white border border-[#f5d0d6] rounded-xl py-2.5 px-3 text-center font-mono text-[12px] font-bold tracking-wider text-[#6b7280]">
-        CLAIM CODE: TABU-SMILE-TREAT
-      </div>
-    </section>
-
-    <!-- Footer Signature -->
-    <footer class="mt-7 pt-1 text-[12.5px] text-[#6b7280]">
-      Signed &amp; submitted with maximum regret by <strong class="font-semibold text-[#374151]">Deep</strong> ✍️
+    <footer class="footer">
+      Signed &amp; submitted with maximum regret by <strong>Deep</strong> ✍️
     </footer>
   </main>
 
+  <!-- Dedicated Full-Screen-Style Voucher Card -->
+  <section id="voucherCard" class="card hidden" aria-live="polite">
+    <div class="badge">TREAT VOUCHER • ADMIT ONE</div>
+    <div class="voucher-emoji" aria-hidden="true">🥟🍫</div>
+
+    <h1>Official Peace Treaty <span class="name-highlight">Voucher</span></h1>
+    <div class="subtitle">For Tabassum (aka Tabu ✨)</div>
+
+    <div class="voucher-box">
+      <div class="voucher-top">
+        <span>Approved by Tabu</span>
+        <span>Valid Anytime</span>
+      </div>
+      <h2>Panipuri + Brownie Treat</h2>
+      <ul class="voucher-list">
+        <li>
+          <span>🥟</span>
+          <span><strong>Round 1:</strong> Teekha / khatta-meetha panipuri (on me)</span>
+        </li>
+        <li>
+          <span>🍫</span>
+          <span><strong>Round 2:</strong> One warm brownie of your choice (also on me)</span>
+        </li>
+        <li>
+          <span>🎁</span>
+          <span><strong>Bonus Perk:</strong> <span id="voucherBonus" class="bonus-highlight">Extra smiles guaranteed</span></span>
+        </li>
+        <li>
+          <span>😄</span>
+          <span><strong>Terms:</strong> Valid upon returning a Tabassum smile</span>
+        </li>
+      </ul>
+      <div class="claim-code">CLAIM CODE: TABU-SMILE-TREAT</div>
+    </div>
+
+    <button id="backBtn" class="btn-back" type="button">← Back to petition</button>
+
+    <footer class="footer">
+      Signed &amp; submitted with maximum regret by <strong>Deep</strong> ✍️
+    </footer>
+  </section>
+
   <script>
-    const acceptBtn = document.getElementById('acceptBtn');
-    const moreBtn = document.getElementById('moreBtn');
-    const bribeBtn = document.getElementById('bribeBtn');
-    const noBtn = document.getElementById('noBtn');
-    const actionsBox = document.getElementById('actionsBox');
-    const morePanel = document.getElementById('morePanel');
-    const bribePanel = document.getElementById('bribePanel');
-    const closeMoreBtn = document.getElementById('closeMoreBtn');
-    const closeBribeBtn = document.getElementById('closeBribeBtn');
-    const acceptFromMoreBtn = document.getElementById('acceptFromMoreBtn');
-    const acceptFromBribeBtn = document.getElementById('acceptFromBribeBtn');
-    const bribeOptions = document.querySelectorAll('.bribe-option');
-    const voucherBox = document.getElementById('voucherBox');
-    const bonusText = document.getElementById('bonusText');
+    document.addEventListener("DOMContentLoaded", function () {
+      const petitionCard = document.getElementById("petitionCard");
+      const voucherCard = document.getElementById("voucherCard");
 
-    // Default bonus line if she skips picking from "Bribe me better?"
-    let selectedBonus = '😄 Bonus Perk: One big Tabassum smile guaranteed!';
-    let dodgeCount = 0;
+      const acceptBtn = document.getElementById("acceptBtn");
+      const backBtn = document.getElementById("backBtn");
 
-    const dodgeLabels = [
-      'Nice try 😄',
-      'Button not found',
-      'Nope, still dodging',
-      'Just tap Accept!'
-    ];
+      const moreBtn = document.getElementById("moreBtn");
+      const bribeBtn = document.getElementById("bribeBtn");
+      const moreDrawer = document.getElementById("moreDrawer");
+      const bribeDrawer = document.getElementById("bribeDrawer");
 
-    function dodgeNoButton() {
-      const containerRect = actionsBox.getBoundingClientRect();
-      const btnRect = noBtn.getBoundingClientRect();
+      const bribeOptions = document.querySelectorAll(".bribe-option");
+      const perkStatus = document.getElementById("perkStatus");
+      const voucherBonus = document.getElementById("voucherBonus");
 
-      const maxX = Math.max(0, containerRect.width - btnRect.width);
-      const maxY = Math.max(0, containerRect.height - btnRect.height);
+      const noZone = document.getElementById("noZone");
+      const noBtn = document.getElementById("noBtn");
 
-      const randomX = Math.floor(Math.random() * maxX);
-      const randomY = Math.floor(Math.random() * maxY);
+      let selectedPerk = "Extra smiles guaranteed";
+      let dodgeCount = 0;
 
-      noBtn.style.position = 'absolute';
-      noBtn.style.left = `${randomX}px`;
-      noBtn.style.top = `${randomY}px`;
-      noBtn.textContent = dodgeLabels[dodgeCount % dodgeLabels.length];
-      dodgeCount += 1;
-    }
+      const dodgeLabels = [
+        "Nice try 😄",
+        "Button not found",
+        "Nope, still dodging",
+        "Just tap Accept!"
+      ];
 
-    noBtn.addEventListener('pointerenter', dodgeNoButton);
-    noBtn.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      dodgeNoButton();
-    }, { passive: false });
-    noBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      dodgeNoButton();
-    });
+      // Toggle "Tell me more 🤔" drawer
+      moreBtn.addEventListener("click", function () {
+        const isHidden = moreDrawer.classList.contains("hidden");
+        moreDrawer.classList.toggle("hidden", !isHidden);
+        moreBtn.classList.toggle("active", isHidden);
+        bribeDrawer.classList.add("hidden");
+        bribeBtn.classList.remove("active");
+      });
 
-    function openPanel(panel) {
-      actionsBox.classList.add('hidden');
-      morePanel.classList.add('hidden');
-      bribePanel.classList.add('hidden');
-      panel.classList.remove('hidden');
-    }
+      // Toggle "Bribe me better? 👀" drawer
+      bribeBtn.addEventListener("click", function () {
+        const isHidden = bribeDrawer.classList.contains("hidden");
+        bribeDrawer.classList.toggle("hidden", !isHidden);
+        bribeBtn.classList.toggle("active", isHidden);
+        moreDrawer.classList.add("hidden");
+        moreBtn.classList.remove("active");
+      });
 
-    function backToActions() {
-      morePanel.classList.add('hidden');
-      bribePanel.classList.add('hidden');
-      actionsBox.classList.remove('hidden');
-    }
+      // Select bonus perk
+      bribeOptions.forEach(function (option) {
+        option.addEventListener("click", function () {
+          bribeOptions.forEach(function (btn) {
+            btn.classList.remove("selected");
+          });
+          option.classList.add("selected");
+          selectedPerk = option.getAttribute("data-perk") || "Extra smiles guaranteed";
+          perkStatus.textContent = "Current bonus: " + selectedPerk;
+        });
+      });
 
-    moreBtn.addEventListener('click', () => openPanel(morePanel));
-    bribeBtn.addEventListener('click', () => openPanel(bribePanel));
-    closeMoreBtn.addEventListener('click', backToActions);
-    closeBribeBtn.addEventListener('click', backToActions);
+      // Dodge the "No, still mad" button inside its container
+      function moveNoButton() {
+        const zoneRect = noZone.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
 
-    bribeOptions.forEach((option) => {
-      option.addEventListener('click', () => {
-        bribeOptions.forEach((btn) => btn.classList.remove('selected'));
-        option.classList.add('selected');
-        selectedBonus = option.getAttribute('data-bonus');
+        const maxLeft = Math.max(0, zoneRect.width - btnRect.width);
+        const maxTop = Math.max(0, zoneRect.height - btnRect.height);
+
+        const nextLeft = Math.random() * maxLeft;
+        const nextTop = Math.random() * maxTop;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = nextLeft + "px";
+        noBtn.style.top = nextTop + "px";
+        noBtn.textContent = dodgeLabels[dodgeCount % dodgeLabels.length];
+        dodgeCount += 1;
+      }
+
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener("touchstart", function (event) {
+        event.preventDefault();
+        moveNoButton();
+      }, { passive: false });
+      noBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        moveNoButton();
+      });
+
+      // Launch colorful falling confetti
+      function launchConfetti() {
+        const colors = ["#ff5d8f", "#ff9770", "#ffd166", "#06d6a0", "#a0c4ff"];
+        for (let i = 0; i < 48; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDuration = 1.6 + Math.random() * 1.4 + "s";
+          piece.style.animationDelay = Math.random() * 0.35 + "s";
+          document.body.appendChild(piece);
+          setTimeout(function () {
+            piece.remove();
+          }, 3400);
+        }
+      }
+
+      // Open Voucher Card
+      acceptBtn.addEventListener("click", function () {
+        voucherBonus.textContent = selectedPerk;
+        petitionCard.classList.add("hidden");
+        voucherCard.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        launchConfetti();
+      });
+
+      // Return to Petition Card
+      backBtn.addEventListener("click", function () {
+        voucherCard.classList.add("hidden");
+        petitionCard.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
-
-    function launchConfetti() {
-      const colors = ['#ff5f8d', '#ff8570', '#ffb35c', '#34d399', '#60a5fa', '#f472b6'];
-      for (let i = 0; i < 55; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        piece.style.left = `${Math.random() * 100}vw`;
-        piece.style.backgroundColor = colors[i % colors.length];
-        piece.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
-        piece.style.animationDelay = `${Math.random() * 0.35}s`;
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 3600);
-      }
-    }
-
-    function acceptApology() {
-      actionsBox.classList.add('hidden');
-      morePanel.classList.add('hidden');
-      bribePanel.classList.add('hidden');
-      bonusText.textContent = selectedBonus;
-      voucherBox.classList.remove('hidden');
-      launchConfetti();
-    }
-
-    acceptBtn.addEventListener('click', acceptApology);
-    acceptFromMoreBtn.addEventListener('click', acceptApology);
-    acceptFromBribeBtn.addEventListener('click', acceptApology);
   </script>
 </body>
 </html>
